@@ -1,0 +1,9 @@
+# Local editor/tool settings
+.claude/
+
+# Unused files from the earlier design (safe to delete locally)
+assets/fonts/geist-latin.woff2
+assets/fonts/inter-latin.woff2
+assets/fonts/instrument-serif-italic-latin.woff2
+assets/work/*-desktop.webp
+assets/work/*-mobile.webp

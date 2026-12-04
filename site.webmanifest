@@ -1,0 +1,8 @@
+{
+  "name": "Surabhi Web Design",
+  "short_name": "Surabhi",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }],
+  "theme_color": "#08041f",
+  "background_color": "#08041f",
+  "display": "browser"
+}

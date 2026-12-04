@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://surabhi-web-design.netlify.app/sitemap.xml
