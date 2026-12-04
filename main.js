@@ -409,21 +409,16 @@
       return;
     }
     $('#qerror-mailto').href = mailtoFromForm();
-    const key = form.elements.access_key.value;
-    if (!key || key.startsWith('YOUR_')) { showPanel(failure); return; } // endpoint not configured yet
+    const endpoint = form.getAttribute('action') || '';
+    if (!/^https?:\/\//.test(endpoint)) { showPanel(failure); return; } // endpoint not configured yet
     form.classList.add('sending');
     const btn = $('.qform__submit', form);
     btn.disabled = true;
     try {
-      const data = Object.fromEntries(new FormData(form));
-      data.replyto = data.email;
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data)
-      });
+      // Sent as a plain form post (no custom headers) so Google Apps Script accepts it without a CORS preflight.
+      const res = await fetch(endpoint, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
       const json = await res.json().catch(() => ({}));
-      if (res.ok && json.success !== false) { form.reset(); showPanel(success); } else showPanel(failure);
+      if (res.ok && json.result === 'success') { form.reset(); showPanel(success); } else showPanel(failure);
     } catch (err) {
       showPanel(failure);
     } finally {

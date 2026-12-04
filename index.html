@@ -572,11 +572,9 @@
       -->
     </div>
     <div class="glass form-card rv">
-      <!-- FORM ENDPOINT: Web3Forms. Put your access key in the access_key field below. See README. -->
-      <form class="qform" id="qform" action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-        <input type="hidden" name="subject" value="New website quote request">
-        <input type="hidden" name="from_name" value="Surabhi Web Design site">
+      <!-- FORM ENDPOINT: Google Sheet via Apps Script (web app URL, ends in /exec).
+           Setup and how to change it: README.md, "Quote form → Google Sheet". -->
+      <form class="qform" id="qform" action="https://script.google.com/macros/s/AKfycbx9xYmRuriACCCWACdQw_KeO27JZhYEq9vfOq5UaJvbbcbW_6rNG9ro0rsCZUTBnlqY/exec" method="POST" novalidate>
         <div class="hp" aria-hidden="true">
           <label for="botcheck">Leave this empty</label>
           <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off">

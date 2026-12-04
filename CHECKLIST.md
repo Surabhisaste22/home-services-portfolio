@@ -1,7 +1,7 @@
 # Before you go live: fill-in checklist
 
 ## Required
-- [ ] **Form key:** in `index.html`, replace `YOUR_WEB3FORMS_ACCESS_KEY` with your free key from web3forms.com, registered to surabhisaste22@gmail.com. Send one test submission and check that it reaches your inbox.
+- [x] **Quote form → Google Sheet:** connected. The form posts to your Apps Script web app (README, "Quote form → Google Sheet"). After the site is live, send one real test submission and check that the row and the alert email arrive.
 - [ ] **Site URL:** replace `https://surabhi-web-design.netlify.app` with your real URL in `index.html` (use Find & Replace), `robots.txt` and `sitemap.xml`.
 - [ ] **Harbor & Hale tags:** the brief says `[CONFIRM]`. The card currently says "TWO TRADES, ONE SITE • CONCEPT PROJECT". Replace that with the confirmed feature tags (look for the `TODO` comment in `index.html`).
 

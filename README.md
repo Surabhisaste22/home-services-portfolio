@@ -12,6 +12,7 @@ favicon.svg, apple-touch-icon.png, og-image.png, site.webmanifest
 robots.txt, sitemap.xml
 _headers            security and cache headers (Netlify and Cloudflare Pages both read this)
 netlify.toml        tells Netlify to publish the folder as-is
+google-apps-script/Code.gs   the script that saves quote requests to a Google Sheet
 ```
 
 ## The scenes
@@ -56,8 +57,7 @@ Push the folder to a GitHub repo, then go to **Add new site → Import an existi
 
 | What | Where |
 |---|---|
-| **Form endpoint** | `index.html`: find `YOUR_WEB3FORMS_ACCESS_KEY`. Get a free key at https://web3forms.com by entering `surabhisaste22@gmail.com`. The key is emailed to you. Until a key is set, the form shows its "email me instead" fallback (with the visitor's answers pre-filled), so no lead is lost. |
-| Switch to Formspree instead | Change the form's `action` to `https://formspree.io/f/YOUR_ID` and delete the `access_key` hidden input. In `main.js`, remove the line `if (!key \|\| key.startsWith('YOUR_'))`. |
+| **Form endpoint** | `index.html`: the quote form's `action="YOUR_APPS_SCRIPT_URL"`. Replace it with your Google Apps Script web app URL (see **Quote form → Google Sheet** below). Until it is set, the form shows its "email me instead" fallback, with the visitor's answers pre-filled, so no lead is lost. |
 | **Booking link** | `index.html`: search `BOOKING LINK`, paste your URL and uncomment the `<a>` tag. |
 | Site URL / canonical | Replace `https://surabhi-web-design.netlify.app` in `index.html`, `robots.txt` and `sitemap.xml`. |
 | **Price ($697)** | Plain text in `index.html` (hero paragraph, pricing card, `data-to="697"` for the count-up). It also appears in the `<title>`, meta description, OG tags, the schema (`priceRange`, `makesOffer`) and `og-image.png`. |
@@ -70,6 +70,25 @@ Push the folder to a GitHub repo, then go to **Add new site → Import an existi
 
 ### Re-taking screenshots
 Capture each site at a 1440x900 viewport (top of page, no scrolling), and export it as WebP at about quality 80. Name it `<slug>-hero-1440.webp`.
+
+## Quote form → Google Sheet
+
+Each form submission adds a row to a Google Sheet. The Sheet's owner also gets an email alert, which you can turn off. This takes about 5 minutes, and it's free.
+
+1. **Create the Sheet.** Go to https://sheets.new while signed in to the Google account that should own the leads. Give it a name, for example "Website quote requests".
+2. **Add the script.** In the Sheet, open **Extensions → Apps Script**. Delete what's in `Code.gs`, paste in the whole of `google-apps-script/Code.gs` from this repo, then click **Save**.
+3. **Deploy it.** Click **Deploy → New deployment**, then the gear icon → **Web app**, and set:
+   - **Execute as:** Me
+   - **Who has access:** Anyone. This lets the website send to it. Visitors can only add rows; they can't read the Sheet.
+4. Click **Deploy**, then **Authorize access**. Google warns that it "hasn't verified this app", because the script is yours and unpublished. Click **Advanced → Go to (project name)** and allow it. It asks for access to the spreadsheet and to send email as you, for the alert.
+5. **Copy the Web app URL.** It ends in `/exec`. In `index.html`, replace `YOUR_APPS_SCRIPT_URL` with it. Commit and push, or redeploy.
+6. **Test it.** Submit the form on the live site. A "Quote requests" tab appears with a header row and your test entry, and an alert email arrives.
+
+Notes:
+- **Editing the script later:** after changing `Code.gs`, use **Deploy → Manage deployments → edit (pencil) → Version: New version → Deploy**. That keeps the same URL. Choosing "New deployment" again creates a new URL, which you would have to paste into `index.html` again.
+- **Turning off the email alert:** set `SEND_EMAIL_ALERT = false` at the top of the script, then redeploy as above.
+- **Spam protection:** the form has a hidden honeypot field. The script quietly drops anything that fills it in, and rejects requests that don't include a name and a valid email.
+- **Checking the endpoint is live:** opening the `/exec` URL in a browser should show `{"result":"ok", ...}`.
 
 ## How it degrades
 - **JavaScript off or the CDN fails:** `html.fx` is never added, so every scene is a normal stacked page with the same styling. Nothing is pinned or hidden.
